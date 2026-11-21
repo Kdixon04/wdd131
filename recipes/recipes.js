@@ -279,12 +279,84 @@ const recipes = [
 		recipeYield: '12 servings',
 		rating: 4
 	}
-]            
-                    
+]      
+
+
 function chooseRandomRecipe() {
     const randomRecipe = Math.floor(Math.random() * recipes.length);
     return recipes[randomRecipe];
 }
 
 const selectedRecipe = chooseRandomRecipe();
-console.log(selectedRecipe.name)
+
+
+function displayRecipe(recipe){
+    const container = document.querySelector(".recipe-content");
+                
+
+    container.innerHTML = 
+    `
+    <article>
+    <img class="recipe-image" src="${recipe.image}" alt="${recipe.name}">
+    <h2 style="color: black; display: block;">${recipe.name}</h2>
+    <p>${recipe.description}</p>
+    </article>
+    `;
+
+}
+
+function displayRecipes(recipes) {
+    const container = document.querySelector(".recipe-content");
+    
+    container.innerHTML = recipes.map(recipe =>
+        `
+        <article>
+            <img class="recipe-image src="${recipe.image}" alt="${recipe.name}">
+            <h2>${recipe.name}</h2>
+            <p>${recipe.description}</p>
+            </article>
+            `).join("");
+}
+
+displayRecipe(selectedRecipe);
+
+
+function searchRecipe(search) {
+    const searchFood = search.toLowerCase();
+
+    return recipes.filter(recipe => {
+        const searchableRecipe =  `
+        ${recipe.name}
+        ${recipe.description}
+        ${recipe.author}
+        ${recipe.tags.join(" ")}
+        `.toLowerCase();
+
+        return searchableRecipe.includes(searchFood);
+    });
+}
+
+    const matchRecipes = searchRecipe("Potato");
+
+    matchRecipes.sort((recipeA, recipeB) =>
+        recipeA.name.localeCompare(recipeB.name)
+    );
+
+    const searchInput = document.querySelector("#search");
+
+    searchInput.addEventListener("input", event => {
+        const results = searchRecipe(event.target.value);
+
+        results.sort((recipeA, recipeB) =>
+        recipeA.name.localeCompare(recipeB.name));
+
+        console.log(matchRecipes.map(recipe => recipe.image));
+
+        if(results.length > 0) {
+            displayRecipes(results);
+        } else {
+            const container = 
+            document.querySelector(".recipe-content");
+            container.innerHTML = "<p>No recipes found.</p>";
+        }
+    });
