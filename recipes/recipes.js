@@ -281,3 +281,10 @@ const recipes = [
 	}
 ]            
                     
+function chooseRandomRecipe() {
+    const randomRecipe = Math.floor(Math.random() * recipes.length);
+    return recipes[randomRecipe];
+}
+
+const selectedRecipe = chooseRandomRecipe();
+console.log(selectedRecipe.name)
