@@ -12,7 +12,7 @@ const character = {
 
 
 // load an image 
-character.image.src = "/images/ghost.png";
+character.image.src = ("/images/ghost.png");
 character.image.onload = function(){
     context.drawImage(character.image, character.x, character.y, 50, 50);
 }
