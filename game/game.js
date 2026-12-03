@@ -3,6 +3,8 @@ let canvas = document.querySelector("canvas");
 canvas.width = 500;
 canvas.height = 500;
 
+const context = canvas.getContext("2d");
+ 
 const character = {
     x: 10,
     y: 450,
@@ -12,12 +14,18 @@ const character = {
 
 const gravity = 0.1;
 
+const obstacle = {
+    x: 300,
+    y: 450,
+    image: new Image(),
+}
 
 // load an image 
-character.image.src = "/ghost.png";
 character.image.onload = function(){
     context.drawImage(character.image, character.x, character.y, 50, 50);
 }
+
+character.image.src = "ghost.png";
 
 // game loop
 requestAnimationFrame(update);
@@ -29,17 +37,22 @@ function update() {
     context.clearRect(0, 0, 500, 500);
 
     // change character position
-    character.y += gravity;
-    character.y = Math.min(veloctiyY + character.velocityY + 450 + 450);
+    character.velocityY += gravity;
+    character.y += character.velocityY;
+
+    if (character.y > 450) {
+        character.y = 450;
+        character.velocityY = 0;
+    }
 
     // redraw character
     context.drawImage(character.image, character.x, character.y, 50, 50);
     // detect collisions
 }
 
-windowaddEventListener("keydown", e=> {
+window.addEventListener("keydown", e => {
     if (e.code == "Space") {
-        character.velocityY += 20;
+        character.velocityY = -5;
         console.log(character.y);
     }
 });
