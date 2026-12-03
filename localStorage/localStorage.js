@@ -21,7 +21,7 @@ function saveSong(title, artist){
         artist
     };
 
-    localStorage.setItem(STORAGE_KEY, song)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(song));
 }
 
 function removeSong(id){
