@@ -7,13 +7,15 @@
 const STORAGE_KEY = "songs";
 
 const form = document.getElementById("song-form");
-const songLIst = document.getElementById("song-list");
+const songList = document.getElementById("song-list");
 
 function getSongs(){
-
+    const data = localStorage.getItem(STORAGE_KEY);
+    return data ? JSON.parse(data) : [];
 }
 
 function saveSong(title, artist){
+    const songs = getSongs();
     const song = {
         // Date.now gives a unique ID every single time
         id: "song" + Date.now(),
@@ -21,13 +23,38 @@ function saveSong(title, artist){
         artist
     };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(song));
+    songs.push(song);
+
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(songs));
 }
 
 function removeSong(id){
-
+    const songs = getSongs().filter((song) => song.id != id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(songs));
+    renderSongs();
 }
 
+function renderSongs(){
+    const songs = getSongs();
+    let html = "";
+
+    songs.forEach((songs) => {
+        html += `
+        <li>${song.title} -- ${song.artist}
+        <button type="button" id="${song.id}">Remove</button>
+        </li>
+        `;
+    });
+
+    songList.innerHTML = 
+
+    songs.forEach((song) =>{
+        const btn = document.getElementsById(song.id);
+        btn.addEventListener("click", () => removeSong(song.id));
+
+    });
+}
 form.addEventListener("submit", (e) =>{
     e.preventDefault();
     const title = document.getElementById("title").value;
