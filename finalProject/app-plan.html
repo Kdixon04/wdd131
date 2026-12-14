@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberLab Hub | App Plan</title>
+  <link rel="stylesheet" href="styles/site-plan.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">WDD 131 Final Project</p>
+    <h1>CyberLab Hub</h1>
+    <p class="subtitle">Application plan for a cybersecurity hands-on learning directory</p>
+  </header>
+
+  <main>
+    <section class="plan-section" id="purpose">
+      <h2>Purpose and Audience</h2>
+      <p>CyberLab Hub will be a central, beginner-friendly directory for people who want to practice cybersecurity through labs, challenges, and interactive exercises. It will gather useful learning links from trusted cybersecurity websites into one searchable, filterable place so learners can spend less time looking for resources and more time building skills.</p>
+      <p>The intended audience is students, career changers, and curious beginners who want practical cybersecurity experience. The simple categories, skill-level labels, and short descriptions will help visitors choose a lab that matches their goals and current experience.</p>
+    </section>
+
+    <section class="plan-section" id="dynamic-elements">
+      <h2>Description of the Dynamic Elements</h2>
+      <p>JavaScript will load a local array of cybersecurity learning resources and create resource cards in the page. Each resource will include a title, provider, topic, difficulty, format, description, and external link.</p>
+      <ul>
+        <li>A search box will filter cards by title, provider, topic, or description as the visitor types.</li>
+        <li>Topic and difficulty controls will narrow the list without reloading the page.</li>
+        <li>A sort control will organize resources by difficulty or title.</li>
+        <li>A favorites button will save selected resource IDs in <code>localStorage</code> and display a favorites-only view.</li>
+        <li>An empty-state message will appear when no resource matches the selected filters.</li>
+        <li>The page will update the visible result count so visitors know how many labs are available.</li>
+      </ul>
+    </section>
+
+    <section class="plan-section" id="pseudocode">
+      <h2>Pseudocode - Computational Thinking</h2>
+      <ol class="steps">
+        <li>Start with an array of cybersecurity resources and an empty set of favorite IDs.</li>
+        <li>Read the search, topic, difficulty, sort, and favorites controls from the document.</li>
+        <li>Load saved favorites from <code>localStorage</code> when the page starts.</li>
+        <li>For each resource, check whether it matches the current search text and selected filters.</li>
+        <li>If the favorites filter is active, keep only resources whose IDs are saved.</li>
+        <li>Sort the matching resources according to the selected sort option.</li>
+        <li>Clear the resource container and create a card for every matching resource.</li>
+        <li>Attach an event listener to each favorite button.</li>
+        <li>When a favorite button is clicked, add or remove that resource ID, save the updated set, and render again.</li>
+        <li>Display the number of matching resources, or an empty-state message when the result is empty.</li>
+        <li>When a visitor selects a resource, open its external lab page in a new tab.</li>
+      </ol>
+    </section>
+
+    <section class="plan-section" id="wireframe">
+      <h2>Wireframe</h2>
+      <p>The planned application uses one responsive directory page. On small screens the controls stack vertically; on larger screens the controls and resource cards use the available width.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Planning document for CyberLab Hub</p>
+  </footer>
+</body>
+</html>
