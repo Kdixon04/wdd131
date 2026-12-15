@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberLab Hub connects learners with hands-on cybersecurity labs and challenges.">
+  <title>CyberLab Hub | Cybersecurity Labs</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="logo" href="index.html">Cyber<span>Lab</span> Hub</a>
+      <nav aria-label="Main navigation">
+        <a href="#resources">Labs</a>
+        <a href="#about">About</a>
+        <button id="favorites-toggle" class="favorites-link" type="button">Favorites <span id="favorites-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Hands-on learning directory</p>
+      <h1>Find your next cybersecurity lab.</h1>
+      <p>Explore practical labs, challenges, and exercises from trusted cybersecurity learning platforms.</p>
+    </section>
+
+    <section class="resource-section" id="resources">
+      <div class="section-heading">
+        <div><h2>Explore resources</h2><p id="result-count" aria-live="polite"></p></div>
+        <button id="clear-filters" class="clear-button" type="button">Clear filters</button>
+      </div>
+      <form class="filters" id="filter-form">
+        <label class="search-label">Search resources
+          <input id="search" type="search" placeholder="Search labs, topics, or providers...">
+        </label>
+        <label>Topic
+          <select id="topic"><option value="all">All topics</option><option value="networking">Networking</option><option value="web">Web security</option><option value="cryptography">Cryptography</option><option value="forensics">Digital forensics</option><option value="general">General security</option></select>
+        </label>
+        <label>Difficulty
+          <select id="difficulty"><option value="all">All levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+        </label>
+        <label>Sort
+          <select id="sort"><option value="title">Title</option><option value="difficulty">Difficulty</option><option value="provider">Provider</option></select>
+        </label>
+      </form>
+      <div class="resource-grid" id="resource-grid"></div>
+      <div class="empty-state" id="empty-state" hidden><h3>No resources found</h3><p>Try changing your search or filters.</p></div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>Why CyberLab Hub?</h2>
+      <p>Cybersecurity is best learned by doing. This hub brings practical resources together so you can quickly choose a challenge that matches your interests and skill level.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p><strong>CyberLab Hub</strong> · Curated links for practical cybersecurity learning</p><p>Use security tools and labs responsibly and only with permission.</p></footer>
+</body>
+</html>
